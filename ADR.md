@@ -1,6 +1,6 @@
 # Decisions
 
-Every architectural decision about this site, with its reason. An entry is its heading, its reason distilled from what I said, and `Decided`, `Rules out`, and `Record` lines.
+Every architectural decision about this site, with its reason. An entry is its heading, its reason distilled from what I said, and `Decided`, `Rules out`, and `Record` lines. A `Record` line pins a file in another repo to a commit (`at <hash>`), since that file can move or go.
 
 ### The site is hand-written HTML and CSS with no JavaScript, and its CSP blocks anything it doesn't name
 
