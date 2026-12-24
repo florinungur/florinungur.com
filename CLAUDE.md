@@ -12,7 +12,7 @@ A static personal website (florinungur.com) hosted on GitHub Pages. Pure HTML an
 
 1. Create `essays/YYYY/MM/DD/slug.html` – copy the structure from an existing essay (e.g., `essays/2024/10/06/what-are-we-doing.html`). Favicon and CSS paths are relative (`../../../../`).
 2. Add a card to the top of `essays.html`, copying an existing one. Its URL, title, description, and date must match the essay page's canonical link, `og:title`, meta description, and first `.datetime` date. Every `<time>` reads like its `datetime` in the short form (`Oct 6, 2024`).
-3. Open a draft PR from your worktree's branch, as the `land` skill says; its merge to `main` deploys. RSS and sitemap are generated at build time into `_site/` – nothing is committed back to `main`.
+3. Open a draft PR from a branch, as the `land` skill says; its merge to `main` deploys. RSS and sitemap are generated at build time into `_site/` – nothing is committed back to `main`.
 
 The `generate-rss.mjs` script builds the feed from the essay pages themselves and checks every card against its essay. It exits 1 when an essay or its card breaks a rule in step 2, so a mistake fails the deploy rather than shipping a broken feed.
 
