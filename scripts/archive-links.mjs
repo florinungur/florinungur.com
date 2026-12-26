@@ -32,8 +32,7 @@ function isArchived(el) {
   return next?.type === "tag" && next.name === "a" && hostname(next.attribs.href) === "web.archive.org";
 }
 
-// Returns the page with an archive link after every considered link that lacks one, and one outcome
-// per considered link in document order. Every byte outside the inserted links is left as it was.
+// Adds an archive link after every considered link that lacks one, leaving every other byte as it was.
 // Lookups are cached by URL in `results`, which a caller can share across pages.
 export async function annotate(html, lookup, { only, results = new Map() } = {}) {
   const $ = cheerio.load(html, { sourceCodeLocationInfo: true });
@@ -114,7 +113,7 @@ async function savePageNow(url) {
         return { url: null, reason: "Save Page Now session limit reached (509)" };
       }
 
-      // Collect all headers into a single string to run regex over (matching waybackpy's approach)
+      // Finds the snapshot URL the way waybackpy does: in the headers, then in the URL the redirects end on.
       const headersStr = [...res.headers.entries()]
         .map(([k, v]) => `${k}: ${v}`)
         .join("\n");
@@ -128,7 +127,6 @@ async function savePageNow(url) {
       const m3 = headersStr.match(/x-cache-key:\shttps(.*)[A-Z]{2}/i);
       if (m3) return { url: `https${m3[1]}`, reason: null };
 
-      // Final fallback: check the response URL after redirects
       const m4 = res.url.match(/web\.archive\.org\/web\/\d*?\/.+$/);
       if (m4) return { url: `https://${m4[0]}`, reason: null };
 
@@ -160,7 +158,6 @@ export async function waybackLookup(url) {
 async function main() {
   const rawArgs = process.argv.slice(2);
 
-  // Parse --url <url> flag
   let targetUrl = null;
   const args = [];
   for (let i = 0; i < rawArgs.length; i++) {
@@ -178,7 +175,6 @@ async function main() {
     process.exit(1);
   }
 
-  // Collect all HTML file paths from arguments
   const htmlFiles = [];
   for (const arg of args) {
     const stat = statSync(arg, { throwIfNoEntry: false });

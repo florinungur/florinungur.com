@@ -3,7 +3,7 @@ import * as cheerio from "cheerio";
 const squash = (s) => s?.replace(/\s+/g, " ").trim();
 const text = ($el) => squash($el.text());
 
-// The display form essay pages and cards use: short month, unpadded day, year.
+// The display form essay pages and cards use.
 const displayDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "short",
@@ -20,7 +20,7 @@ function readTime($, el, where) {
   return iso;
 }
 
-// Reads an essay page's own facts. Throws naming the page and the first fact missing or malformed.
+// Throws naming the page and the first fact missing or malformed.
 export function readEssay(html, where = "essay") {
   const $ = cheerio.load(html);
   const record = {
