@@ -25,7 +25,6 @@ try {
   const baseUrl = "https://florinungur.com";
   const urls = htmlFiles.map((file) => {
     let path = file;
-    // index.html → /
     if (path === "index.html") {
       path = "";
     } else if (path.endsWith("/index.html")) {
