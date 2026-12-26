@@ -80,7 +80,6 @@ test("changes nothing but the inserted archive link", async () => {
   const input = fixture("single.html");
   const lookup = fakeLookup({ "https://example.com/a": { archiveUrl: SNAPSHOT } });
   const { html } = await annotate(input, lookup);
-  expect(html).toContain('<meta charset="utf-8"/>');
   expect(html.replace(archiveLink(SNAPSHOT), "")).toBe(input);
 });
 
